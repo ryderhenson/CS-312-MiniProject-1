@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Post</title>
+
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <h1>Edit Post</h1>
+
+    <form action="/posts/<%= post.id %>/edit" method="POST">
+
+
+        <input
+            id="title"
+            type="text"
+            name="title"
+            value="<%= post.title %>"
+            required
+        >
+        
+        <select id="sortTag" name="sortTag" required>
+            <option
+                value="Tech"
+                <%= post.sortTag === "Tech" ? "selected" : "" %>
+            >
+                Tech
+            </option>
+
+            <option
+                value="Lifestyle"
+                <%= post.sortTag === "Lifestyle" ? "selected" : "" %>
+            >
+                Lifestyle
+            </option>
+
+            <option
+                value="Education"
+                <%= post.sortTag === "Education" ? "selected" : "" %>
+            >
+                Education
+            </option>
+        </select>
+    
+
+        <textarea
+            id="content"
+            name="content"
+            required
+        ><%= post.content %></textarea>
+
+        <button type="submit">Save Changes</button>
+    
+        <button type="cancel">Cancel Changes</button>  
+    </form>
+
+
+</body>

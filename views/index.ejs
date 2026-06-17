@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog App</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Mini Project 1</h1>
+    <h2>New Post</h2>
+
+    <form action="/posts" method="POST">
+        <input type="text" name="title" placeholder="Title" required>
+        <input type="text" name="author" placeholder="Author" required>
+        <select id="sortTag" name="sortTag" required>
+            <option value="">Select tag</option>
+            <option value="Tech">Tech</option>
+            <option value="Lifestyle">Lifestyle</option>
+            <option value="Education">Education</option>
+        </select>
+
+        <textarea name="content" placeholder="Text goes here..." required></textarea>
+        <button type="submit">Create Post</button>
+    </form>
+
+    <h2>Search</h2>
+    <form action="/" method="GET" class="selectedTag">
+    <label for="tagSearch">Tag Search</label>
+
+    <select id="tagSearch" name="tagSearch">
+        <option value="">All tags</option>
+        <option value="Tech">Tech</option>
+        <option value="Lifestyle">Lifestyle</option>
+        <option value="Education">Education</option>
+        
+    </select>
+
+    <button type="submit">Search</button>
+</form>
+
+    <h2>Posts</h2>
+
+    <% if (posts.length === 0) { %>
+        <p>No posts.</p>
+    <% } else { %>
+        <% posts.forEach((post) => { %>
+            <div class="post-card">
+                <h3><%= post.title %></h3>
+                <p>Posted by: <%= post.author %> at: <%= post.createdAt %></p>
+                <p>Tag: <%= post.sortTag %></p>
+                <p><%= post.content %></p>
+                
+                
+                <form action="/posts/<%= post.id %>/edit" method="GET">
+                    <button type="submit" class="edit-button">Edit Post</button>
+                </form>
+
+                <form action="/posts/<%= post.id %>/delete" method="POST">
+                    <button type="submit">Delete Post</button>
+                </form>
+            </div>
+        <% }) %>
+    <% } %>
+</body>
+</html>
