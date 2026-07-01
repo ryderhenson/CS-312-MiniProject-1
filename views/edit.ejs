@@ -12,7 +12,7 @@
 <body>
     <h1>Edit Post</h1>
 
-    <form action="/posts/<%= post.id %>/edit" method="POST">
+    <form action="/posts/<%= post.blog_id %>/edit" method="POST">
 
 
         <input
@@ -26,21 +26,21 @@
         <select id="sortTag" name="sortTag" required>
             <option
                 value="Tech"
-                <%= post.sortTag === "Tech" ? "selected" : "" %>
+                <%= post.sort_tag === "Tech" ? "selected" : "" %>
             >
                 Tech
             </option>
 
             <option
                 value="Lifestyle"
-                <%= post.sortTag === "Lifestyle" ? "selected" : "" %>
+                <%= post.sort_tag=== "Lifestyle" ? "selected" : "" %>
             >
                 Lifestyle
             </option>
 
             <option
                 value="Education"
-                <%= post.sortTag === "Education" ? "selected" : "" %>
+                <%= post.sort_tag === "Education" ? "selected" : "" %>
             >
                 Education
             </option>
@@ -51,7 +51,8 @@
             id="content"
             name="content"
             required
-        ><%= post.content %></textarea>
+        ><%= post.body %>
+        </textarea>
 
         <button type="submit">Save Changes</button>
     
